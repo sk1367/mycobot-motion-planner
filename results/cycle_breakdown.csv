@@ -1,0 +1,6 @@
+part,seconds
+lift,1.2
+transit,4.0
+descend,1.2
+gripper waits,4.0
+total,10.4

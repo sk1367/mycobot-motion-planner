@@ -1,0 +1,70 @@
+{
+  "audit_original_failed": [
+    "HOME",
+    "POS_A",
+    "POS_B"
+  ],
+  "original_home_closest_mm": 38.2,
+  "original_ab_radial_mm": 31.6,
+  "audit_demo_failed": [],
+  "cycle_breakdown_s": {
+    "lift": 1.2,
+    "transit": 4.0,
+    "descend": 1.2,
+    "gripper waits": 4.0,
+    "total": 10.4
+  },
+  "gripper_share": 0.385,
+  "profiles_step10": {
+    "fixed delay (original method)": {
+      "cycle_s": 10.4,
+      "peak_speed": 113.1,
+      "peak_accel": "",
+      "speed_jumps": 10,
+      "largest_jump": 151.0,
+      "accel_steps": ""
+    },
+    "trapezoidal speed": {
+      "cycle_s": 10.4,
+      "peak_speed": 150.9,
+      "peak_accel": 888.9,
+      "speed_jumps": 0,
+      "largest_jump": 0.0,
+      "accel_steps": 24
+    },
+    "minimum jerk": {
+      "cycle_s": 10.4,
+      "peak_speed": 212.2,
+      "peak_accel": 962.2,
+      "speed_jumps": 0,
+      "largest_jump": 0.0,
+      "accel_steps": 0
+    }
+  },
+  "original_by_step": {
+    "5.0": {
+      "cycle_s": 16.8,
+      "peak_speed": 56.6,
+      "largest_jump": 75.5
+    },
+    "10.0": {
+      "cycle_s": 10.4,
+      "peak_speed": 113.1,
+      "largest_jump": 151.0
+    },
+    "20.0": {
+      "cycle_s": 7.1,
+      "peak_speed": 240.4,
+      "largest_jump": 312.7
+    }
+  },
+  "feasible_safe_z_mm": [
+    60.0,
+    230.0
+  ],
+  "seconds_per_10mm": {
+    "5.0": 0.8,
+    "10.0": 0.4,
+    "20.0": 0.2
+  }
+}

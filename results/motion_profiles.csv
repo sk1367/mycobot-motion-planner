@@ -1,0 +1,10 @@
+step_mm,profile,cycle_s,peak_speed_mm_s,peak_accel_mm_s2,instant_speed_changes,largest_speed_change_mm_s,acceleration_steps
+5.0,fixed delay (original method),16.8,56.6,,10,75.5,
+5.0,trapezoidal speed,16.8,75.4,222.2,0,0.0,24
+5.0,minimum jerk,16.8,106.1,240.6,0,0.0,0
+10.0,fixed delay (original method),10.4,113.1,,10,151.0,
+10.0,trapezoidal speed,10.4,150.9,888.9,0,0.0,24
+10.0,minimum jerk,10.4,212.2,962.2,0,0.0,0
+20.0,fixed delay (original method),7.1,240.4,,10,312.7,
+20.0,trapezoidal speed,7.1,320.6,3555.6,0,0.0,24
+20.0,minimum jerk,7.1,450.8,3848.8,0,0.0,0
