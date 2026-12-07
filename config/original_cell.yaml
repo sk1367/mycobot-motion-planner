@@ -1,0 +1,29 @@
+# The values from original/pick_and_place.py, exactly as the script sends them.
+# send_coords reads [x, y, z, rx, ry, rz] as millimetres and degrees for the flange,
+# so this file uses frame: flange and no tool offset. rx, ry and rz are kept for the
+# record only: the audit checks positions, because the 320's Euler convention is not
+# documented.
+
+name: original script (February 2026)
+frame: flange
+
+tool_length_mm: 0
+table_z_mm: 0
+safe_z_mm: 140
+step_mm: 10
+
+base_keepout:
+  radius_mm: 70
+  height_mm: 200
+
+poses:
+  HOME: {x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0}
+  PICK: {x: -158.2, y: -101.77, z: 12.39, rx: 1.4, ry: -8.78, rz: -23.2}
+  POS_A: {x: -30, y: -10, z: 30, rx: 0, ry: 50, rz: 0}
+  POS_B: {x: 30, y: -10, z: 30, rx: 0, ry: 50, rz: 0}
+
+targets: [POS_A, POS_B]
+
+timing:
+  waypoint_delay_s: 0.1
+  grip_delay_s: 2.0

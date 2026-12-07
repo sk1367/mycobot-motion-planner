@@ -1,0 +1,36 @@
+# Example work cell for the simulator and the README results.
+# Positions are gripper-tip (TCP) coordinates in millimetres in the robot base frame:
+# origin at the centre of the base, z up, table surface at z = 0.
+# Replace the poses with ones measured on your own arm before running on hardware.
+
+name: demo cell
+frame: tcp
+
+tool_length_mm: 100   # flange face to fingertip. Estimate: measure your gripper.
+table_z_mm: 0
+safe_z_mm: 80         # fingertip height for every horizontal move
+step_mm: 10           # spacing between waypoints, as in the original script
+obstacle_height_mm: 40   # tallest thing in the cell (the blocks being moved)
+clearance_margin_mm: 20  # safe_z must be at least obstacle height + this margin
+
+base_keepout:         # cylinder around the base that the tool must never enter
+  radius_mm: 70       # approximate; the arm's base column and joint-2 housing
+  height_mm: 200
+
+poses:                # tool pointing straight down; yaw in degrees
+  HOME: {x: 170, y: 0, z: 80, yaw: 0}   # parked at the safe height, clear of the blocks
+  PICK: {x: 230, y: 0, z: 20, yaw: 0}
+  A: {x: 140, y: 170, z: 20, yaw: 0}
+  B: {x: 140, y: -170, z: 20, yaw: 0}
+
+targets: [A, B]
+
+timing:               # the original script's fixed delays
+  waypoint_delay_s: 0.1
+  grip_delay_s: 2.0
+
+robot:
+  port: /dev/ttyAMA0  # serial port on the myCobot 320 Pi
+  baud: 1000000
+  speed: 60
+  tool_down_rxryrz: [-180, 0, -90]  # read yours with get_coords() with the gripper pointing down
