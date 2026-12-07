@@ -1,4 +1,4 @@
-# mycobot-motion-planner
+# mycobot Robotic Arm
 
 Motion planning, kinematic validation and simulation for pick-and-place on a 6-axis myCobot 320 arm. It started as a UCL group script and grew into a planner that checks every move of a job before any command reaches the robot.
 
