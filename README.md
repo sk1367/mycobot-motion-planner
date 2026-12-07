@@ -1,6 +1,12 @@
 # mycobot-motion-planner
 
-Pick-and-place for a myCobot 320 robot arm that checks every move against the arm's kinematics before the robot sees it, simulates the whole job without hardware, and puts numbers on the timing trade-offs we tuned by hand in the lab.
+Motion planning, kinematic validation and simulation for pick-and-place on a 6-axis myCobot 320 arm. It started as a UCL group script and grew into a planner that checks every move of a job before any command reaches the robot.
+
+- **Forward and inverse kinematics** built from the manufacturer's modified DH parameters. Inverse kinematics uses a damped least-squares solver, seeded from the previous waypoint so the arm stays in one configuration, with restarts when it fails.
+- **Path planning** through a safe height (lift, traverse, descend), turned into evenly spaced Cartesian waypoints.
+- **Pre-flight safety checks** on every waypoint: reachability inside the joint limits, a keep-out zone around the base, clearance above the table for the tool and every joint, and joint jumps that show the solver flipping to another configuration. If one check fails, the job doesn't run.
+- **Trajectory timing**: the original fixed-delay timing compared with minimum-jerk and trapezoidal velocity profiles, measured by cycle time and the number of sudden speed changes.
+- **A simulator** behind the same interface as the real arm (via pymycobot), so the whole job runs and is tested without hardware, and renders the 3D animation below.
 
 ![Simulated myCobot 320 running one pick-and-place cycle](assets/demo.gif)
 
