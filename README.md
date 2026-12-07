@@ -20,6 +20,15 @@ Audit of 'original script (February 2026)' (flange frame, safe height 140 mm)
 
 That is the audit of the script my group submitted in February 2026. Three of its four poses ask for positions inside the robot's own base. The rest of this README explains how the new version catches that, and what else it measures.
 
+## In the lab
+
+Two clips from our lab session in February 2026, before the rewrite. They show the real arm, not the simulator. The GIFs are sped up; click through for the full-speed videos (no sound).
+
+| Bench run | Preset sequence |
+|---|---|
+| [![The arm moving on the lab bench](docs/media/arm-lab-run.gif)](docs/media/arm-lab-run.mp4) | [![The arm running a preset sequence](docs/media/arm-preset-sequence.gif)](docs/media/arm-preset-sequence.mp4) |
+| [Full video, 38 s](docs/media/arm-lab-run.mp4) | [Full video, 20 s](docs/media/arm-preset-sequence.mp4) |
+
 ## The problem
 
 In a UCL group project we programmed a myCobot 320 to move an object from a fixed pick point to position A or B, for as many cycles as the user asked. The script ([`original/pick_and_place.py`](original/pick_and_place.py)) moves through a safe height: lift, move across, descend. It sends evenly spaced waypoints with `send_coords`, sleeping 0.1 s after each one and 2 s after each gripper action.

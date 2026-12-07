@@ -25,3 +25,9 @@
 **Next**
 - Find out what the arm actually did for HOME, POS_A and POS_B on the day (notes, photos or video from the session).
 - On the arm: measure the poses, the gripper length and the real motion (log `get_coords()` at a fixed rate).
+
+## 2026-12-07
+
+- Done: added two lab clips from February 2026 to `docs/media/` (silent H.264 MP4s, about 1 to 1.5 MB each, plus sped-up GIF previews of about 3.5 MB) and an "In the lab" section to the README.
+- Decisions: stripped the audio so classmates' voices aren't published; everyone clearly visible agreed to appear. GIFs show inline because GitHub won't play an MP4 stored in the repo inside a README, so each GIF links to its MP4.
+- Next step: replace the clips with a recording of the rewritten code running on the arm.
