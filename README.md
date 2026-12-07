@@ -1,6 +1,12 @@
 # mycobot-motion-planner
 
-Pick-and-place for a myCobot 320 robot arm that checks every move against the arm's kinematics before the robot sees it, simulates the whole job without hardware, and puts numbers on the timing trade-offs we tuned by hand in the lab.
+Motion planning, kinematic validation and simulation for pick-and-place on a 6-axis myCobot 320 arm. It started as a UCL group script and grew into a planner that checks every move of a job before any command reaches the robot.
+
+- **Forward and inverse kinematics** built from the manufacturer's modified DH parameters. Inverse kinematics uses a damped least-squares solver, seeded from the previous waypoint so the arm stays in one configuration, with restarts when it fails.
+- **Path planning** through a safe height (lift, traverse, descend), turned into evenly spaced Cartesian waypoints.
+- **Pre-flight safety checks** on every waypoint: reachability inside the joint limits, a keep-out zone around the base, clearance above the table for the tool and every joint, and joint jumps that show the solver flipping to another configuration. If one check fails, the job doesn't run.
+- **Trajectory timing**: the original fixed-delay timing compared with minimum-jerk and trapezoidal velocity profiles, measured by cycle time and the number of sudden speed changes.
+- **A simulator** behind the same interface as the real arm (via pymycobot), so the whole job runs and is tested without hardware, and renders the 3D animation below.
 
 ![Simulated myCobot 320 running one pick-and-place cycle](assets/demo.gif)
 
@@ -19,6 +25,15 @@ Audit of 'original script (February 2026)' (flange frame, safe height 140 mm)
 ```
 
 That is the audit of the script my group submitted in February 2026. Three of its four poses ask for positions inside the robot's own base. The rest of this README explains how the new version catches that, and what else it measures.
+
+## In the lab
+
+Two clips from our lab session in February 2026, before the rewrite. They show the real arm, not the simulator. The GIFs are sped up; click through for the full-speed videos (no sound).
+
+| Bench run | Preset sequence |
+|---|---|
+| [![The arm moving on the lab bench](docs/media/arm-lab-run.gif)](docs/media/arm-lab-run.mp4) | [![The arm running a preset sequence](docs/media/arm-preset-sequence.gif)](docs/media/arm-preset-sequence.mp4) |
+| [Full video, 38 s](docs/media/arm-lab-run.mp4) | [Full video, 20 s](docs/media/arm-preset-sequence.mp4) |
 
 ## The problem
 
